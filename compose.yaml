@@ -1,0 +1,28 @@
+services:
+  mysql:
+    image: mysql:8.0
+    ports:
+      - 3316:3306
+    environment:
+      - MYSQL_USER=webstore_user
+      - MYSQL_ROOT_PASSWORD=webstore_root
+      - MYSQL_PASSWORD=webstore_pass
+      - MYSQL_DATABASE=webstore_db
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    ports:
+      - 8180:80
+    environment:
+      - PMA_HOST=mysql
+      - PMA_USER=webstore_user
+      - PMA_PASSWORD=webstore_pass
+    depends_on:
+      - mysql
+networks:
+  default:
+    driver: bridge
+volumes:
+  mysql_data:
